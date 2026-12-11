@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrack S.A. - Iniciar sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-pagina">
+<div class="login-caja">
+    <div class="logo">
+        <strong>LogiTrack S.A.</strong>
+        <span>Gestión y auditoría de bodegas</span>
+    </div>
+
+    <div class="pestanas">
+        <button type="button" id="tab-login" class="activa">Iniciar sesión</button>
+        <button type="button" id="tab-registro">Registrarse</button>
+    </div>
+
+    <div id="mensaje"></div>
+
+    <!-- POST /auth/login -->
+    <form id="form-login" class="apilado" novalidate>
+        <label>Usuario
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn btn-primario btn-bloque">Entrar</button>
+    </form>
+
+    <!-- POST /auth/register (crea usuarios con rol EMPLEADO) -->
+    <form id="form-registro" class="apilado" hidden novalidate>
+        <label>Nombre completo
+            <input type="text" name="nombre" maxlength="100" required>
+        </label>
+        <label>Usuario
+            <input type="text" name="username" maxlength="50" autocomplete="username" required>
+        </label>
+        <label>Contraseña (mínimo 6 caracteres)
+            <input type="password" name="password" minlength="6" maxlength="72" autocomplete="new-password" required>
+        </label>
+        <button type="submit" class="btn btn-primario btn-bloque">Crear cuenta</button>
+        <p class="nota">Las cuentas nuevas se crean con rol EMPLEADO.</p>
+    </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

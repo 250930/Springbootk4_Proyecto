@@ -1,0 +1,30 @@
+# ===== Secretos: NUNCA se suben =====
+.env
+.env.*
+!.env.example
+*.env
+
+# ===== IDEs =====
+# (.idea guarda las Run Configurations de IntelliJ, que tienen la contraseña de la BD)
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# ===== Compilados / Maven =====
+target/
+build/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# ===== Sistema operativo =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Logs =====
+*.log
+
+# ===== Notas de trabajo (no se suben) =====
+PLAN_LOGITRACK.md
+ESTRUCTURA_PROYECTO_CURSO.md
