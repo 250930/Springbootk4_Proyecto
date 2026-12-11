@@ -1,7 +1,5 @@
 /*
  * URL del backend (Spring Boot).
- * En local: http://localhost:8080
- * Cuando se despliegue en Railway se cambia por la URL publica, por ejemplo:
- *   const API_URL = "https://logitrack-production.up.railway.app";
+ * Desplegado en Railway. Para probar en local se cambia por: http://localhost:8080
  */
-const API_URL = "http://localhost:8080";
+const API_URL = "https://springbootk4proyecto-production.up.railway.app";

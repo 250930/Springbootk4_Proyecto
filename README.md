@@ -154,7 +154,7 @@ El backend tiene que estar encendido. La dirección de la API se cambia en `fron
    - `DB_USER=${{MySQL.MYSQLUSER}}`
    - `DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}`
    - `JWT_SECRET` con una clave propia
-4. En *Settings → Networking* genera un dominio público, por ejemplo `https://logitrack-production.up.railway.app`.
+4. En *Settings → Networking* genera un dominio público, por ejemplo `https://springbootk4proyecto-production.up.railway.app`.
 
 ### Frontend en GitHub Pages
 
