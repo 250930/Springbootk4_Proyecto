@@ -1,5 +1,10 @@
 # LogiTrack S.A. – Sistema de Gestión y Auditoría de Bodegas
 
+**Proyecto desplegado:**
+
+- Frontend: https://250930.github.io/Springbootk4_Proyecto/
+- API (Swagger): https://springbootk4proyecto-production.up.railway.app/swagger-ui.html
+
 ## Descripción del proyecto
 
 LogiTrack S.A. es una empresa que maneja varias bodegas en distintas ciudades. Hasta ahora el control del inventario se hacía a mano, y no había forma de saber quién cambió qué ni cuándo.
@@ -35,7 +40,7 @@ Este proyecto es un **backend en Spring Boot** que resuelve ese problema. Permit
 | Documentación | Swagger / OpenAPI (springdoc 3.0.1) |
 | Otros | Lombok, Maven |
 | Frontend | HTML, CSS y JavaScript |
-| Despliegue | Railway |
+| Despliegue | Railway (backend y MySQL) y GitHub Pages (frontend) |
 
 ### Estructura del repositorio
 
@@ -44,6 +49,7 @@ Springbootk4_Proyecto/
 ├── backend/     → API REST en Spring Boot
 ├── database/    → schema.sql (tablas) y data.sql (datos de prueba)
 ├── frontend/    → páginas HTML, CSS y JS que consumen la API
+├── docs/        → capturas de Swagger y del frontend
 └── .github/     → workflow que publica el frontend en GitHub Pages
 ```
 
@@ -155,6 +161,8 @@ El backend tiene que estar encendido. La dirección de la API se cambia en `fron
    - `DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}`
    - `JWT_SECRET` con una clave propia
 4. En *Settings → Networking* genera un dominio público, por ejemplo `https://springbootk4proyecto-production.up.railway.app`.
+
+> Railway atiende por https pero le pasa la petición a la app por http. Por eso `application.properties` tiene `server.forward-headers-strategy=framework`: así Swagger arma las URLs con https y las pruebas funcionan desde el navegador.
 
 ### Frontend en GitHub Pages
 
@@ -402,3 +410,78 @@ Todos los errores tienen el mismo formato:
 | 403 | El rol no tiene permiso (por ejemplo, un EMPLEADO creando una bodega) |
 | 404 | La bodega, el producto o el movimiento no existe |
 | 409 | Dato repetido o registro en uso |
+
+---
+
+## Swagger y pruebas
+
+La documentación interactiva está en:
+
+- Desplegado: https://springbootk4proyecto-production.up.railway.app/swagger-ui.html
+- Local: http://localhost:8080/swagger-ui.html
+
+Cómo probar:
+
+1. En **POST /auth/login** pulsa *Try it out* → *Execute*. El cuerpo de ejemplo ya trae `admin` / `admin123`.
+2. Copia el `token` de la respuesta.
+3. Pulsa **Authorize**, pega el token y confirma. Desde ahí todos los endpoints mandan el header `Authorization: Bearer <token>`.
+
+Estas capturas son de pruebas hechas contra el backend desplegado en Railway:
+
+**Vista general de la API**
+
+![Swagger](docs/capturas/01-swagger-inicio.jpg)
+
+**Listar bodegas** – `GET /bodegas` → 200
+
+![Listar bodegas](docs/capturas/02-listar-bodegas.jpg)
+
+**Productos con stock bajo** – `GET /productos/stock-bajo?umbral=10` → 200
+
+![Stock bajo](docs/capturas/03-stock-bajo.jpg)
+
+**Registrar una entrada** – `POST /movimientos` con 10 mouses para Bodega Central → 201. El usuario y la fecha los pone el sistema.
+
+![Entrada](docs/capturas/04-movimiento-entrada.jpg)
+
+**Error de negocio** – una salida de 500 teclados de Bodega Norte, que solo tiene 30 → 400
+
+![Stock insuficiente](docs/capturas/05-error-stock-insuficiente.jpg)
+
+**Movimientos por rango de fechas** – `GET /movimientos/rango?inicio=2026-11-01&fin=2026-11-30` → 200
+
+![Rango de fechas](docs/capturas/06-movimientos-rango-fechas.jpg)
+
+**Auditoría automática** – `GET /auditorias/usuario/admin` → 200. Se ve el cambio que dejó la entrada anterior: el stock del mouse pasó de 8 a 18.
+
+![Auditoría](docs/capturas/07-auditoria-por-usuario.jpg)
+
+**Reporte de resumen** – `GET /reportes/resumen?top=5` → 200 (solo ADMIN)
+
+![Reporte](docs/capturas/08-reporte-resumen.jpg)
+
+**Sin token** – `GET /bodegas` sin autorizar → 401
+
+![401](docs/capturas/09-error-401-sin-token.jpg)
+
+---
+
+## Frontend
+
+La carpeta `frontend/` tiene una interfaz sencilla en **HTML, CSS y JavaScript puro** (sin librerías ni instalación) que consume la API con `fetch`.
+
+- Publicada en GitHub Pages: https://250930.github.io/Springbootk4_Proyecto/
+- La URL del backend está en `frontend/js/config.js`.
+- Al iniciar sesión el token se guarda en `localStorage` y se manda en cada petición.
+- El menú cambia según el rol: el EMPLEADO no ve Auditorías ni Reportes.
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | Login y registro |
+| `panel.html` | Panel con el menú |
+| `js/api.js` | Guarda la sesión y hace las peticiones con el token |
+| `js/secciones/` | Una pantalla por módulo: inicio, bodegas, productos, inventario, movimientos, auditorías y reportes |
+
+Más detalle en [frontend/README.md](frontend/README.md).
+
+![Login del frontend](docs/capturas/10-frontend-login.jpg)
